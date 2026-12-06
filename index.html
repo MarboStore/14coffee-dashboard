@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>14 Coffee • รายงานการเงิน</title>
+<link rel="stylesheet" href="style.css">
+<script src="workbook.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="mark">14</div><div><strong>14 COFFEE</strong><small>& ชาบู แม่สาย</small></div></div>
+  <nav aria-label="เมนูรายงาน">
+    <button data-view="all" class="active"><i>▦</i> ภาพรวม</button>
+    <button data-view="income"><i aria-hidden="true">+</i> รายรับ</button>
+    <button data-view="expense"><i aria-hidden="true">−</i> รายจ่าย</button>
+    <button data-view="review"><i>◷</i> รอตรวจสอบ</button>
+  </nav>
+  <div class="sidefoot"><button id="settings"><i>⚙</i> ตั้งค่าแหล่งข้อมูล</button></div>
+</aside>
+<main>
+  <header class="topline"><span>ระบบบัญชีร้าน</span><div><span id="source-status" class="status" role="status">ข้อมูลตัวอย่าง</span><button id="refresh" class="button" disabled>↻ <span>อัปเดต</span></button></div></header>
+  <div class="heading"><div><h1 id="page-title">ภาพรวมการเงิน</h1><p id="source-detail">ข้อมูลตัวอย่างสำหรับดูหน้าตาและทดลองตัวกรอง</p></div><div class="date-controls"><label for="month">เดือนรายงาน</label><input type="month" id="month"><button class="button" id="all-dates">ทุกวันที่</button></div></div>
+  <section class="metrics" aria-label="สรุปยอดเงิน">
+    <article class="panel metric income"><div>รายรับรวม <b aria-hidden="true">+</b></div><strong id="income">—</strong><small id="income-sub"></small></article>
+    <article class="panel metric expense"><div>รายจ่ายรวม <b aria-hidden="true">−</b></div><strong id="expense">—</strong><small id="expense-sub"></small></article>
+    <article class="panel metric profit"><div>กำไรจากการดำเนินงาน <b>◇</b></div><strong id="profit">—</strong><small>ยอดขาย − คืนเงิน − จ่ายดำเนินงาน</small></article>
+    <article class="panel metric net"><div>เงินสุทธิ <b>≈</b></div><strong id="net">—</strong><small id="net-sub"></small></article>
+  </section>
+  <div class="visuals">
+    <section class="panel chart-panel"><div class="panel-head"><h2>แนวโน้มรายรับ–รายจ่าย</h2><span id="chart-period"></span></div><canvas role="img" aria-label="กราฟแนวโน้มรายรับและรายจ่าย" id="trend"></canvas><div class="chart-key"><span><b class="blue"></b>รายรับ</span><span><b class="red"></b>รายจ่าย</span></div></section>
+    <section class="panel channel-panel"><div class="panel-head"><h2>ยอดขายตามช่องทาง</h2></div><div class="mix"><div class="donut" id="donut"><div><strong id="sales">—</strong><small>ยอดขาย</small></div></div><ul id="channels"></ul></div></section>
+  </div>
+  <section class="panel ledger" id="ledger"><div class="panel-head"><div><h2 id="ledger-title">ทะเบียนรับ–จ่าย</h2><p id="row-count"></p></div><input id="query" type="search" aria-label="ค้นหารายการ" placeholder="ค้นหารายการ รหัส หรือหมวด"></div>
+  <div class="table-wrap"><table><thead><tr><th>วันที่</th><th>รหัส / รายการ</th><th>หมวด</th><th>สถานะ</th><th class="money">จำนวนเงิน</th><th>หลักฐาน</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="pagination"><button class="button" id="prev">ก่อนหน้า</button><span id="page-number"></span><button class="button" id="next">ถัดไป</button></div></section>
+</main>
+</div>
+<dialog id="dialog">
+<form id="connection">
+<div class="dialog-head"><h2>ตั้งค่าแหล่งข้อมูล</h2><button type="button" class="button" id="close" aria-label="ปิด">×</button></div>
+<p>เชื่อมด้วยบัญชี Google ที่มีสิทธิ์อ่านไฟล์สำเนา Google จะขอสิทธิ์อ่าน Drive และเว็บจะอ่านเฉพาะไฟล์ที่ระบุ</p>
+<label>Google OAuth Client ID<input id="client" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off" required></label>
+<label>ลิงก์ไฟล์บัญชีสำเนาใน Google Drive<input id="drive-file" type="text" placeholder="https://drive.google.com/file/d/…" autocomplete="off" required></label>
+<button class="button primary" type="submit" id="connect">เชื่อม Google Drive</button>
+<p id="connect-message" role="status"></p>
+<div class="local-mode"><label for="local" class="button">เปิดไฟล์ .xlsm / .xlsx ในเครื่อง</label><input id="local" type="file" accept=".xlsm,.xlsx" hidden><button type="button" id="demo" class="button">เปิดข้อมูลตัวอย่าง</button></div>
+</form>
+</dialog>
+</body>
+</html>
